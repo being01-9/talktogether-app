@@ -77,6 +77,7 @@ export default function HistoryGrid() {
           return (
             <button
               key={dateStr}
+              data-testid={`history-cell-${dateStr}`}
               onClick={() => { setDetailDate(dateStr); setOpen(true); }}
               className="group text-left border rounded-lg p-2 hover:shadow-sm transition-colors bg-card"
             >
