@@ -127,11 +127,14 @@ frontend:
     file: "/app/frontend/src/components/TaskTable.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Manual + screenshot validated."
+      - working: true
+        agent: "testing"
+        comment: "✅ Tested: Add task flow works completely. Click Add task button, enter title, save, task appears in table with correct data and formatting."
   - task: "Edit task flow"
     implemented: true
     working: true
