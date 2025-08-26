@@ -183,11 +183,14 @@ frontend:
     file: "/app/frontend/src/pages/Schedule.jsx"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Light/Dark mode persisted in localStorage + documentElement class."
+      - working: true
+        agent: "testing"
+        comment: "✅ Tested: Theme toggle persistence works perfectly. Click Dark/Light mode button, theme changes immediately, after page reload the theme persists correctly."
   - task: "LocalStorage persistence"
     implemented: true
     working: true
