@@ -155,11 +155,14 @@ frontend:
     file: "/app/frontend/src/components/TaskTable.jsx"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Delete icon button removes row + toast."
+      - working: true
+        agent: "testing"
+        comment: "✅ Tested: Delete task flow works completely. Click trash icon button, task is immediately removed from table and no longer visible."
   - task: "History month grid and drawer details"
     implemented: true
     working: true
