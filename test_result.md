@@ -169,11 +169,14 @@ frontend:
     file: "/app/frontend/src/components/HistoryGrid.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Click date (data-testid=history-cell-YYYY-MM-DD) opens drawer 'Tasks on YYYY-MM-DD'"
+      - working: true
+        agent: "testing"
+        comment: "✅ Tested: History drawer works perfectly. Clicking date cell with data-testid=history-cell-YYYY-MM-DD opens drawer with correct title 'Tasks on YYYY-MM-DD'. Close button works correctly."
   - task: "Theme toggle (persist)"
     implemented: true
     working: true
