@@ -101,3 +101,108 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Daily schedule website with timetable (Task, From, Until 12h), status (Working/Done/Not done with blue/green/red), add/edit/delete, choose Mon–Sun, monthly history grid with day tap to view details, minimal icons, light/dark toggle. Pure frontend, no backend."
+
+backend: []
+
+frontend:
+  - task: "Schedule page routing"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Routing to / renders Schedule with week strip, table, history."
+  - task: "Add task flow"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/TaskTable.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Manual + screenshot validated."
+  - task: "Edit task flow"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/TaskTable.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Inline edit with TimePicker and status select."
+  - task: "Delete task flow"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/TaskTable.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Delete icon button removes row + toast."
+  - task: "History month grid and drawer details"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/HistoryGrid.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Click date (data-testid=history-cell-YYYY-MM-DD) opens drawer 'Tasks on YYYY-MM-DD'"
+  - task: "Theme toggle (persist)"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Schedule.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Light/Dark mode persisted in localStorage + documentElement class."
+  - task: "LocalStorage persistence"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/mock/mock.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Data saved under STORAGE_KEY=schedule_data_v1."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "Add task flow"
+    - "Edit task flow"
+    - "Delete task flow"
+    - "History month grid and drawer details"
+    - "Theme toggle (persist)"
+    - "LocalStorage persistence"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Please run UI tests at http://localhost:3000. Focus on add/edit/delete, date drawer open, week navigation, theme toggle persistence, and localStorage persistence across reloads. Use data-testid=history-cell-YYYY-MM-DD for date cell. For edit/delete within a row, target the action buttons inside the row that contains the task title (first button=edit, second=delete)."
